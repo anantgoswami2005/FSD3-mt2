@@ -91,6 +91,7 @@ button:disabled { opacity: .55; cursor: not-allowed; }
 .empty-state, .loading { padding: 50px; text-align: center; color: #718096; background: #fff; border-radius: 14px; border: 1px solid #e2eaf2; }
 .alert { margin: 16px 0; padding: 14px 16px; border-radius: 9px; }
 .alert.error { color: #9d4336; background: #fff0ed; border: 1px solid #f2cbc3; }
+.alert.success { color: #24604d; background: #eaf8f3; border: 1px solid #b8e4d4; }
 .back-button { border: 0; background: transparent; color: #3159c7; padding: 0 0 16px; font-weight: 800; cursor: pointer; }
 .details-header { align-items: flex-start; }
 .details-description { max-width: 800px; margin: 24px 0; color: #60718a; line-height: 1.7; }

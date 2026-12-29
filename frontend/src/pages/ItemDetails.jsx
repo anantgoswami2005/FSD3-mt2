@@ -8,6 +8,7 @@ export default function ItemDetails() {
   const navigate = useNavigate();
   const [item, setItem] = useState(null);
   const [error, setError] = useState('');
+  const [success, setSuccess] = useState('');
   const [saving, setSaving] = useState(false);
 
   useEffect(() => { getItem(id).then(setItem).catch((err) => setError(err.message)); }, [id]);
@@ -15,7 +16,12 @@ export default function ItemDetails() {
   const handleStatus = async (status) => {
     setSaving(true);
     setError('');
-    try { setItem(await updateItem(id, { status })); }
+    setSuccess('');
+    try {
+      const updated = await updateItem(id, { status });
+      setItem(updated);
+      setSuccess(`Status updated to ${updated.status} and saved.`);
+    }
     catch (err) { setError(err.message); }
     finally { setSaving(false); }
   };
@@ -24,18 +30,20 @@ export default function ItemDetails() {
     if (!window.confirm('Delete this item report?')) return;
     setSaving(true);
     setError('');
+    setSuccess('');
     try { await deleteItem(id); navigate('/browse'); }
     catch (err) { setError(err.message); }
     finally { setSaving(false); }
   };
 
-  if (!item && error) return <section className="page"><div className="alert error">{error}</div></section>;
+  if (!item && error) return <section className="page"><div className="alert error" role="alert">{error}</div></section>;
   if (!item) return <section className="page"><div className="loading">Loading item details...</div></section>;
 
   return (
     <section className="page">
       <button className="back-button" type="button" onClick={() => navigate(-1)}>← Back</button>
-      {error && <div className="alert error">{error}</div>}
+      {error && <div className="alert error" role="alert">{error}</div>}
+      {success && <div className="alert success" role="status">{success}</div>}
       <article className="details-card">
         <div className="details-header">
           <div><p className="eyebrow">{item.category} · {item.reportType}</p><h1>{item.itemName}</h1></div>

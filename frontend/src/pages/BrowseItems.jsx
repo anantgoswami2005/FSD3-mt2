@@ -9,6 +9,7 @@ export default function BrowseItems() {
   const [category, setCategory] = useState('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [notice, setNotice] = useState('');
 
   useEffect(() => {
     const controller = new AbortController();
@@ -40,9 +41,12 @@ export default function BrowseItems() {
 
   const handleDelete = async (id) => {
     if (!window.confirm('Delete this item report?')) return;
+    setNotice('');
+    setError('');
     try {
       await deleteItem(id);
       setItems((current) => current.filter((item) => item._id !== id));
+      setNotice('Item report deleted successfully.');
     } catch (err) {
       setError(err.message);
     }
@@ -51,7 +55,8 @@ export default function BrowseItems() {
   return (
     <section className="page">
       <div className="page-heading"><p className="eyebrow">Search the community reports</p><h1>Browse Items</h1></div>
-      {error && <div className="alert error">{error}</div>}
+      {error && <div className="alert error" role="alert">{error}</div>}
+      {notice && <div className="alert success" role="status">{notice}</div>}
       <div className="filters">
         <input type="search" placeholder="Search by item name..." value={search} onChange={(event) => { setLoading(true); setSearch(event.target.value); }} />
         <select value={reportType} onChange={(event) => { setLoading(true); setReportType(event.target.value); }}>
