@@ -129,3 +129,11 @@ The frontend runs on `http://localhost:5173`.
 - **Environment Variables:**
   - `VITE_API_URL` = `https://<your-backend-service>.onrender.com/api`
 - **Redirects/Rewrites:** Add a rewrite rule `/*` → `/index.html` (Rewrite) so client-side routes work on page refresh.
+
+## Live Deployment & Repository
+
+- **GitHub Repository:** https://github.com/anantgoswami2005/FSD3-mt2
+- **Live Frontend (Render Static Site):** https://campus-lost-found-frontend-7adl.onrender.com
+- **Live Backend (Render Web Service):** https://campus-lost-found-backend-hm5e.onrender.com
+- **Backend Health Check:** https://campus-lost-found-backend-hm5e.onrender.com/api/health
+- **Database:** MongoDB Atlas (`CampusLostFoundDB`, collection: `items`) — credentials stored securely via Render environment variables (`MONGODB_URI`).
