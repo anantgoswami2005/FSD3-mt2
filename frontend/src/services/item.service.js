@@ -1,20 +1,32 @@
-const API_URL = import.meta.env.VITE_API_URL || '/api';
+const API_URL = (import.meta.env.VITE_API_URL || '/api').replace(/\/+$/, '');
+
+const parseResponse = async (response) => {
+  const text = await response.text();
+  if (!text) return null;
+  try {
+    return JSON.parse(text);
+  } catch {
+    return null;
+  }
+};
 
 const request = async (url, options = {}) => {
   const response = await fetch(`${API_URL}${url}`, {
     headers: { 'Content-Type': 'application/json', ...options.headers },
     ...options,
   });
-  const data = await response.json();
-  if (!response.ok) throw new Error(data.message || 'Request failed');
+  const data = await parseResponse(response);
+  if (!response.ok) {
+    throw new Error(data?.message || `Request failed (${response.status})`);
+  }
   return data;
 };
 
-export const getItems = (params = {}) => {
+export const getItems = (params = {}, signal) => {
   const query = new URLSearchParams(
     Object.fromEntries(Object.entries(params).filter(([, value]) => value))
   ).toString();
-  return request(`/items${query ? `?${query}` : ''}`);
+  return request(`/items${query ? `?${query}` : ''}`, signal ? { signal } : {});
 };
 
 export const getItem = (id) => request(`/items/${id}`);

@@ -22,16 +22,20 @@ export default function ItemDetails() {
 
   const handleDelete = async () => {
     if (!window.confirm('Delete this item report?')) return;
+    setSaving(true);
+    setError('');
     try { await deleteItem(id); navigate('/browse'); }
     catch (err) { setError(err.message); }
+    finally { setSaving(false); }
   };
 
-  if (error) return <section className="page"><div className="alert error">{error}</div></section>;
+  if (!item && error) return <section className="page"><div className="alert error">{error}</div></section>;
   if (!item) return <section className="page"><div className="loading">Loading item details...</div></section>;
 
   return (
     <section className="page">
       <button className="back-button" type="button" onClick={() => navigate(-1)}>← Back</button>
+      {error && <div className="alert error">{error}</div>}
       <article className="details-card">
         <div className="details-header">
           <div><p className="eyebrow">{item.category} · {item.reportType}</p><h1>{item.itemName}</h1></div>
@@ -45,13 +49,16 @@ export default function ItemDetails() {
           <div><dt>Roll number</dt><dd>{item.rollNumber}</dd></div>
           <div><dt>Contact email</dt><dd>{item.contactEmail}</dd></div>
           <div><dt>Report type</dt><dd>{item.reportType}</dd></div>
+          <div><dt>Status</dt><dd>{item.status}</dd></div>
+          <div><dt>Created</dt><dd>{item.createdAt ? new Date(item.createdAt).toLocaleString() : '—'}</dd></div>
+          <div><dt>Last updated</dt><dd>{item.updatedAt ? new Date(item.updatedAt).toLocaleString() : '—'}</dd></div>
         </dl>
         <div className="status-actions">
           <span>Update status</span>
           <button type="button" disabled={saving || item.status === 'Open'} onClick={() => handleStatus('Open')}>Open</button>
           <button type="button" disabled={saving || item.status === 'Claimed'} onClick={() => handleStatus('Claimed')}>Claimed</button>
           <button type="button" disabled={saving || item.status === 'Returned'} onClick={() => handleStatus('Returned')}>Returned</button>
-          <button className="danger-button" type="button" onClick={handleDelete}>Delete</button>
+          <button className="danger-button" type="button" disabled={saving} onClick={handleDelete}>Delete</button>
         </div>
       </article>
     </section>

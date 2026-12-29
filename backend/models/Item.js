@@ -59,7 +59,7 @@ const itemSchema = new mongoose.Schema(
       default: 'Open',
     },
   },
-  { timestamps: true }
+  { timestamps: true, collection: 'items' }
 );
 
 export default mongoose.model('Item', itemSchema);

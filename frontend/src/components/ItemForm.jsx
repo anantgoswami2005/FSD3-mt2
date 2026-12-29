@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-const initialState = {
+const getInitialState = () => ({
   itemName: '',
   description: '',
   reportType: 'Lost',
@@ -10,10 +10,10 @@ const initialState = {
   studentName: '',
   rollNumber: '',
   contactEmail: '',
-};
+});
 
 export default function ItemForm({ onSubmit, submitting }) {
-  const [form, setForm] = useState(initialState);
+  const [form, setForm] = useState(getInitialState);
 
   const handleChange = (event) => {
     setForm({ ...form, [event.target.name]: event.target.value });
@@ -22,7 +22,7 @@ export default function ItemForm({ onSubmit, submitting }) {
   const handleSubmit = async (event) => {
     event.preventDefault();
     const success = await onSubmit(form);
-    if (success) setForm(initialState);
+    if (success) setForm(getInitialState());
   };
 
   return (
